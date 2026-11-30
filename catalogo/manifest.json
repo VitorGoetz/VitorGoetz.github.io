@@ -1,22 +1,22 @@
 {
  "format": 2,
- "version": "202611281832",
+ "version": "202611301533",
  "count": 25245,
  "full": {
   "pt": {
    "url": "pt.json.br",
-   "size": 2979314,
-   "sha256": "522ae8dfbe9909c2a9c453e75c8ee5e22e9bf17c2a218dab56016c6b4b0fcd45"
+   "size": 2978463,
+   "sha256": "603467682c0da82f36b8e11219f1226fe5df9a2f29bd713fc7af30cab7fc3e62"
   },
   "en": {
    "url": "en.json.br",
-   "size": 5197407,
-   "sha256": "77b524c00c7a9f6705d82c33b27c40b71a838a6a577fe78b98bf7c874ea5c120"
+   "size": 5198224,
+   "sha256": "128d0a731fb2ea12a0eedbc5337a76c3e75ef52bbc6bd22001bee3109e8f52eb"
   },
   "es": {
    "url": "es.json.br",
-   "size": 3661687,
-   "sha256": "a4e8ced98690e34ee078d87f3b81cf8967c663a597b0e59e3dcfe6c5e53a0744"
+   "size": 3659238,
+   "sha256": "4f072796bd4be0a629e67d492d76079f57bb54abd1ce9873424897d9d8d3fb43"
   }
  },
  "updates": [
@@ -59,6 +59,27 @@
      "url": "es-202611281832.json.br",
      "size": 45680,
      "sha256": "da9b02b56f6bcedf3b1d99eb0c98dfcce6fef34b7fb44dbee8a2beffd029cfd7"
+    }
+   }
+  },
+  {
+   "from": "202611281832",
+   "to": "202611301533",
+   "files": {
+    "pt": {
+     "url": "pt-202611301533.json.br",
+     "size": 6348,
+     "sha256": "97e7e9408fb22366f3dbc02594ada4cf263433a4652ba44a9c5d9e3b48ddbe54"
+    },
+    "en": {
+     "url": "en-202611301533.json.br",
+     "size": 21305,
+     "sha256": "cebb6e37e5db9f5024d3c5b2fffa3b14a750553e37f15d77b91814e1eece8355"
+    },
+    "es": {
+     "url": "es-202611301533.json.br",
+     "size": 9846,
+     "sha256": "7a430c55687beeb4aeffbc36145bcc21871fbf44263de6d661268bca74fa168a"
     }
    }
   }
