@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o SortFilme</title>
+<meta name="description" content="SortFilme: sorteie um filme ou série para assistir agora. Grátis no Google Play.">
+<meta property="og:title" content="SortFilme: Sorteio de Filmes">
+<meta property="og:description" content="Sorteie um filme ou série para assistir agora. Grátis no Google Play.">
+<meta property="og:image" content="https://sortfilme.com.br/icone.png">
+<link rel="icon" href="/icone.png">
+<!-- Link da bio e dos anúncios do Instagram: https://sortfilme.com.br/baixar/?utm_source=instagram&utm_medium=bio
+     O navegador interno do Instagram abre play.google.com como página web, sem abrir a Play Store.
+     Aqui o link vira intent:// com o pacote da Play Store (com.android.vending), que abre o app da loja.
+     Os utm_* da URL viram o "referrer" da Play, que aparece em Play Console > Estatísticas > Aquisição de usuários. -->
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0E0B14; color: #F4EEF0;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+  main { max-width: 420px; padding: 32px 22px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 24px; margin: 18px 0 6px; }
+  p { color: #A79A9E; line-height: 1.5; margin: 8px 0 22px; }
+  a.btn { display: block; margin: 12px 0; padding: 16px 18px; border-radius: 28px; font-weight: 700; font-size: 18px;
+          text-decoration: none; background: #E31B0C; color: #fff; }
+  small { color: #A79A9E; display: block; margin-top: 18px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icone.png" alt="SortFilme">
+  <h1>SortFilme</h1>
+  <p id="intro">Sorteie um filme ou uma série para assistir agora.</p>
+  <a class="btn" id="get" href="https://play.google.com/store/apps/details?id=com.sortfilme.app">Baixar no Google Play</a>
+  <small id="hint">Se a loja não abrir, toque em ⋮ e escolha "Abrir no navegador".</small>
+</main>
+<script>
+(function () {
+  var T = {
+    pt: { intro: "Sorteie um filme ou uma série para assistir agora.", get: "Baixar no Google Play",
+          hint: "Se a loja não abrir, toque em ⋮ e escolha \"Abrir no navegador\"." },
+    en: { intro: "Get a random movie or series to watch right now.", get: "Get it on Google Play",
+          hint: "If the store doesn't open, tap ⋮ and choose \"Open in browser\"." },
+    es: { intro: "Sortea una película o serie para ver ahora.", get: "Descargar en Google Play",
+          hint: "Si la tienda no se abre, toca ⋮ y elige \"Abrir en el navegador\"." }
+  };
+  var lang = (navigator.language || "pt").slice(0, 2).toLowerCase();
+  var t = T[lang] || T.pt;
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : (T[lang] ? lang : "pt-BR");
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("get").textContent = t.get;
+  document.getElementById("hint").textContent = t.hint;
+
+  // Só utm_source/medium/campaign/content, com letras, números, _ e -. Nada mais da URL passa adiante.
+  var q = new URLSearchParams(location.search), parts = [];
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+    var v = (q.get(k) || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
+    if (v) parts.push(k + "=" + v);
+  });
+  var details = "details?id=com.sortfilme.app" + (parts.length ? "&referrer=" + encodeURIComponent(parts.join("&")) : "");
+  var play = "https://play.google.com/store/apps/" + details;
+
+  var android = /android/i.test(navigator.userAgent);
+  var get = document.getElementById("get");
+  if (!android) { get.href = play; return; }
+  // Abre o app da Play Store; se não der, cai na página web da Play.
+  var intent = "intent://" + details + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+               encodeURIComponent(play) + ";end";
+  get.href = intent;
+  location.replace(intent);
+})();
+</script>
+</body>
+</html>
